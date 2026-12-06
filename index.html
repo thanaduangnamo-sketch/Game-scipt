@@ -5,75 +5,210 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>สมัครบัญชี — ProScript Hub</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
     :root {
-      --bg: #0b0e14;
-      --card: #151a24;
-      --input-bg: #0f131a;
-      --border: #263042;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --discord: #5865F2;
-      --discord-hover: #4752C4;
+      --bg-dark: #05070f;
+      --glass-bg: rgba(15, 20, 36, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --grad-main: linear-gradient(135deg, #00f2fe 0%, #4facfe 35%, #8b5cf6 70%, #ec4899 100%);
+      --grad-btn: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+      --grad-discord: linear-gradient(135deg, #5865F2 0%, #7c3aed 100%);
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
       --success: #10b981;
-      --error: #ef4444;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --error: #f43f5e;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Prompt', sans-serif;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: var(--bg-dark);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
-      background-image: radial-gradient(circle at top, #172033 0%, #0b0e14 65%);
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    .auth-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    /* ลูกบอลแสงไล่สีพื้นหลัง (Ambient Orbs) */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      z-index: 0;
+      opacity: 0.55;
+      animation: floatOrb 10s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, #3b82f6, #06b6d4);
+      top: -80px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, #8b5cf6, #ec4899);
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 25px) scale(1.08); }
+    }
+
+    /* กรอบเรืองแสงไล่สีรอบการ์ดหลัก */
+    .glow-wrapper {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 420px;
-      padding: 32px 28px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+      max-width: 920px;
+      padding: 2px;
+      border-radius: 24px;
+      background: var(--grad-main);
+      box-shadow: 0 25px 60px rgba(139, 92, 246, 0.25), 0 0 35px rgba(56, 189, 248, 0.15);
     }
 
-    .brand {
-      text-align: center;
-      margin-bottom: 24px;
+    /* แบ่ง 2 ฝั่ง (Split Container) */
+    .split-container {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      background: rgba(10, 14, 26, 0.92);
+      backdrop-filter: blur(22px);
+      border-radius: 22px;
+      overflow: hidden;
     }
 
-    .brand h1 {
-      font-size: 1.55rem;
+    /* ฝั่งซ้าย: โชว์แบรนด์ & จุดเด่น */
+    .left-panel {
+      background: linear-gradient(160deg, rgba(59, 130, 246, 0.18) 0%, rgba(139, 92, 246, 0.22) 55%, rgba(236, 72, 153, 0.18) 100%);
+      padding: 44px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--glass-border);
+      position: relative;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #38bdf8;
+      width: fit-content;
+      margin-bottom: 20px;
+    }
+
+    .brand-title {
+      font-size: 2.1rem;
       font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 14px;
     }
 
-    .brand h1 span {
-      color: var(--primary);
+    .gradient-text {
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .brand p {
-      color: var(--muted);
+    .brand-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       font-size: 0.9rem;
-      margin-top: 6px;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--grad-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #05070f;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .left-footer {
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ฝั่งขวา: ฟอร์มสมัครบัญชี */
+    .right-panel {
+      padding: 42px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-header {
+      margin-bottom: 22px;
+    }
+
+    .form-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .form-header p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    /* ปุ่ม Discord ไล่สี */
     .discord-btn {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       border: none;
-      border-radius: 10px;
-      background: var(--discord);
+      border-radius: 12px;
+      background: var(--grad-discord);
       color: #fff;
       font-size: 0.95rem;
       font-weight: 600;
@@ -82,22 +217,20 @@
       justify-content: center;
       align-items: center;
       gap: 10px;
-      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 8px 20px rgba(88, 101, 242, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .discord-btn:hover {
-      background: var(--discord-hover);
-    }
-
-    .discord-btn:active {
-      transform: scale(0.99);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.5);
     }
 
     .divider {
       display: flex;
       align-items: center;
-      color: var(--muted);
-      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-size: 0.78rem;
       margin: 20px 0;
     }
 
@@ -105,63 +238,76 @@
     .divider::after {
       content: '';
       flex: 1;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .divider span {
       padding: 0 12px;
     }
 
+    /* แบ่ง 2 คอลัมน์ในฟอร์ม (รหัสผ่าน + ยืนยันรหัสผ่าน) */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
     .form-group {
-      margin-bottom: 15px;
+      margin-bottom: 14px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 0.82rem;
+      color: #cbd5e1;
       margin-bottom: 6px;
     }
 
     .form-group input {
       width: 100%;
       padding: 11px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
     .form-group input:focus {
-      border-color: var(--primary);
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.06);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
 
+    /* ปุ่มยืนยันสมัครไล่สีนีออน */
     .submit-btn {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       border: none;
-      border-radius: 10px;
-      background: var(--primary);
+      border-radius: 12px;
+      background: var(--grad-btn);
+      background-size: 200% auto;
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
       margin-top: 6px;
-      transition: background 0.2s;
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.3);
+      transition: background-position 0.4s ease, transform 0.2s;
     }
 
     .submit-btn:hover {
-      background: var(--primary-hover);
+      background-position: right center;
+      transform: translateY(-2px);
     }
 
     .status-box {
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
       display: none;
       text-align: center;
     }
@@ -170,112 +316,201 @@
       display: block;
       background: rgba(16, 185, 129, 0.15);
       border: 1px solid var(--success);
-      color: var(--success);
+      color: #34d399;
     }
 
     .status-box.error {
       display: block;
-      background: rgba(239, 68, 68, 0.15);
+      background: rgba(244, 63, 94, 0.15);
       border: 1px solid var(--error);
-      color: var(--error);
+      color: #fb7185;
     }
 
-    /* กล่องแสดงโปรไฟล์เมื่อสมัครสำเร็จ */
+    /* หน้าโปรไฟล์เมื่อสมัครสำเร็จ */
     .profile-view {
       display: none;
       text-align: center;
+      padding: 16px 0;
     }
 
-    .profile-view img {
-      width: 76px;
-      height: 76px;
+    .avatar-ring {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 16px;
+      padding: 3px;
       border-radius: 50%;
-      border: 2px solid var(--primary);
-      margin-bottom: 12px;
+      background: var(--grad-main);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.5);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
       object-fit: cover;
+      background: #0f172a;
     }
 
     .profile-view h2 {
-      font-size: 1.25rem;
-      margin-bottom: 4px;
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .profile-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin-bottom: 12px;
     }
 
     .profile-view p {
-      color: var(--muted);
+      color: var(--text-muted);
       font-size: 0.88rem;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .logout-btn {
       width: 100%;
-      padding: 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
+      transition: all 0.2s;
     }
 
     .logout-btn:hover {
       border-color: var(--error);
-      color: var(--error);
+      background: rgba(244, 63, 94, 0.12);
+      color: #fb7185;
+    }
+
+    /* รองรับหน้าจอมือถือ */
+    @media (max-width: 780px) {
+      .split-container {
+        grid-template-columns: 1fr;
+      }
+      .left-panel {
+        padding: 32px 24px;
+        border-right: none;
+        border-bottom: 1px solid var(--glass-border);
+      }
+      .right-panel {
+        padding: 32px 24px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="auth-card">
-    <!-- ส่วนฟอร์มสมัครบัญชี -->
-    <div id="registerView">
-      <div class="brand">
-        <h1>⚡ ProScript <span>Hub</span></h1>
-        <p>สร้างบัญชีสมาชิกใหม่</p>
+  <!-- ลูกบอลแสงไล่สี -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="glow-wrapper">
+    <div class="split-container">
+
+      <!-- ฝั่งซ้าย: แบ่งโซนโชว์จุดเด่น -->
+      <div class="left-panel">
+        <div>
+          <div class="badge-pill">⚡ NEXT-GEN MEMBER SYSTEM</div>
+          <h1 class="brand-title">เริ่มต้นใช้งาน<br><span class="gradient-text">ProScript Hub</span></h1>
+          <p class="brand-desc">
+            สมัครสมาชิกง่ายๆ ในไม่กี่วินาที เชื่อมต่อบัญชี Discord ของคุณได้ทันทีเพื่อปลดล็อกสิทธิ์การเข้าถึงทั้งหมด
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <div class="feature-icon">✓</div>
+              <span>ล็อกอินไวในคลิกเดียวผ่าน Discord OAuth2</span>
+            </li>
+            <li>
+              <div class="feature-icon">⚡</div>
+              <span>ระบบปลอดภัยสูง จัดการบัญชีได้ทันที</span>
+            </li>
+            <li>
+              <div class="feature-icon">★</div>
+              <span>รองรับการใช้งานทั้งบน PC และมือถือ</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="left-footer">
+          © 2026 ProScript Hub • Secured by Vercel
+        </div>
       </div>
 
-      <button type="button" class="discord-btn" onclick="registerWithDiscord()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
-        </svg>
-        สมัครบัญชีด้วย Discord
-      </button>
+      <!-- ฝั่งขวา: แบ่งโซนฟอร์มสมัครสมาชิก -->
+      <div class="right-panel">
 
-      <div class="divider"><span>หรือกรอกข้อมูลสมัครสมาชิก</span></div>
+        <!-- ฟอร์มสมัคร -->
+        <div id="registerView">
+          <div class="form-header">
+            <h2>สร้างบัญชีใหม่</h2>
+            <p>เลือกสมัครผ่าน Discord หรือกรอกข้อมูลด้านล่าง</p>
+          </div>
 
-      <form onsubmit="handleRegister(event)">
-        <div class="form-group">
-          <label for="username">ชื่อผู้ใช้ (Username)</label>
-          <input type="text" id="username" placeholder="ตั้งชื่อผู้ใช้ของคุณ" required />
+          <button type="button" class="discord-btn" onclick="registerWithDiscord()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+            </svg>
+            สมัครบัญชีด้วย Discord
+          </button>
+
+          <div class="divider"><span>หรือสมัครด้วยอีเมล</span></div>
+
+          <form onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="username">ชื่อผู้ใช้ (Username)</label>
+              <input type="text" id="username" placeholder="ตั้งชื่อผู้ใช้ของคุณ" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">อีเมล (Email)</label>
+              <input type="email" id="email" placeholder="name@example.com" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="password">รหัสผ่าน</label>
+                <input type="password" id="password" placeholder="อย่างน้อย 6 ตัว" minlength="6" required />
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword">ยืนยันรหัสผ่าน</label>
+                <input type="password" id="confirmPassword" placeholder="กรอกอีกครั้ง" minlength="6" required />
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn">ยืนยันการสมัครบัญชี →</button>
+          </form>
+
+          <div id="statusBox" class="status-box"></div>
         </div>
 
-        <div class="form-group">
-          <label for="email">อีเมล (Email)</label>
-          <input type="email" id="email" placeholder="example@email.com" required />
+        <!-- หน้าแสดงผลเมื่อสมัครเสร็จ -->
+        <div id="profileView" class="profile-view">
+          <div class="avatar-ring">
+            <img id="profileAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" />
+          </div>
+          <span class="profile-tag">● ยืนยันบัญชีเรียบร้อย</span>
+          <h2 id="profileName" class="gradient-text">ชื่อผู้ใช้</h2>
+          <p id="profileDetail">รายละเอียดบัญชี</p>
+          <button type="button" class="logout-btn" onclick="resetAccount()">ออกจากระบบ / สมัครบัญชีใหม่</button>
         </div>
 
-        <div class="form-group">
-          <label for="password">รหัสผ่าน (Password)</label>
-          <input type="password" id="password" placeholder="อย่างน้อย 6 ตัวอักษร" minlength="6" required />
-        </div>
-
-        <div class="form-group">
-          <label for="confirmPassword">ยืนยันรหัสผ่าน</label>
-          <input type="password" id="confirmPassword" placeholder="กรอกรหัสผ่านอีกครั้ง" minlength="6" required />
-        </div>
-
-        <button type="submit" class="submit-btn">สมัครบัญชี</button>
-      </form>
-
-      <div id="statusBox" class="status-box"></div>
-    </div>
-
-    <!-- ส่วนแสดงข้อมูลเมื่อสมัครเสร็จแล้ว -->
-    <div id="profileView" class="profile-view">
-      <img id="profileAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" />
-      <h2 id="profileName">ชื่อผู้ใช้</h2>
-      <p id="profileDetail">สมัครบัญชีเรียบร้อยแล้ว</p>
-      <button type="button" class="logout-btn" onclick="resetAccount()">ออกจากระบบ / สมัครบัญชีอื่น</button>
+      </div>
     </div>
   </div>
 
@@ -301,7 +536,7 @@
       document.getElementById("profileName").textContent = user.username;
       document.getElementById("profileDetail").textContent = user.provider === "discord"
         ? `เชื่อมต่อบัญชี Discord สำเร็จ (ID: ${user.id})`
-        : `อีเมล: ${user.email}`;
+        : `อีเมลที่ลงทะเบียน: ${user.email}`;
       if (user.avatar) {
         document.getElementById("profileAvatar").src = user.avatar;
       }
